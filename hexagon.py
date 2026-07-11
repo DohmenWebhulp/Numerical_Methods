@@ -84,7 +84,7 @@ while running:
             running = False
     screen.fill("black")
     t = pg.time.get_ticks() - start_time
-    """
+    
     if t < 28000:
         if 0 < t < 4000:
             screen.blit(text_1, rect_1)
@@ -115,9 +115,9 @@ while running:
             pg.draw.aaline(screen, "green", center, (x_1, y_1), 2)
             if t < 28000:
                 screen.blit(text_7, rect_7)
-                """
-    if t > 0:
-        if t > 0:
+                
+    if t > 28000:
+        if t > 28000:
             pg.draw.aaline(screen, "green", (500, 500), (100, 500), 2)
             pg.draw.aaline(screen, "green", (500, 500), (100, 500 - 400 * np.sqrt(3)/3), 2)
             pg.draw.aaline(screen, "green", (100, 500), (100, 500 - 400 * np.sqrt(3)/3), 2)
@@ -128,15 +128,15 @@ while running:
             screen.blit(c, rect_c)
             screen.blit(d, rect_d)
             screen.blit(e, rect_e)
-        if 2000 < t < 12000:
+        if 30000 < t < 40000:
             screen.blit(text_8, rect_8)
-        if t > 2000:
+        if t > 30000:
             screen.blit(ab, rect_ab)
             screen.blit(be, rect_be)
             screen.blit(de, rect_de)
-        if 14000 < t < 18000:
+        if 42000 < t < 46000:
             screen.blit(text_9, rect_9)
-        if t > 14000:
+        if t > 42000:
             screen.blit(db, rect_db)
         
     pg.display.flip()
