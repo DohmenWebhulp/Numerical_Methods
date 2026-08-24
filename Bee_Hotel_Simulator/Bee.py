@@ -33,19 +33,6 @@ class Bee():
         if self.pos_y < 0 or self.pos_y > 600:
             self.direction = -self.direction
 
-    """def update(self):
-        if self.state == "flying":
-            self.move()
-        elif self.state == "in_hole":
-            self.pos_x = self.pos_x
-            self.pos_y = self.pos_y
-
-        now = pg.time.get_ticks()
-
-        if now - self.hole_start_time >= 3000:
-            self.state = "flying"
-        self.wall()"""
-
     def update(self):
         if self.state == "in_hole":
             now = pg.time.get_ticks()
@@ -67,14 +54,26 @@ class SolitaryBee(Bee):
         super().__init__(pos_x, pos_y, counter, speed, direction)
         self.state = "flying"
 
+    def move(self):
+            
+        self.pos_x += self.speed * np.cos(self.direction)
+        self.pos_y += self.speed * np.sin(self.direction)
+
 class HoneyBee(Bee):
     def __init__(self, pos_x, pos_y, counter, speed = 1, direction = 0):
         super().__init__(pos_x, pos_y, counter, speed, direction)
         self.state = "flying"
 
-    def swarm(self, hmin, hmax):
-        if hmax[0] <= 550:
-            if self.pos_x < hmax[0]:
-                self.direction = np.pi - self.direction
-        if self.pos_y <= hmin[1] or self.pos_y >= hmax[1]:
+    def move(self, swarm):
+        self.pos_x += swarm.pos_x
+        self.pos_y += swarm.pos_y
+
+    def update(self, swarm):
+        self.move(swarm)
+        self.wall()
+
+    def stay_in_swarm(self, swarm):
+        if self.pos_x < swarm.pos_x - 0.5 * swarm.width or self.pos_x > swarm.pos_x + 0.5 * swarm.width:
+            self.direction = np.pi - self.direction
+        if self.pos_y < swarm.pos_y - 0.5 * swarm.height or self.pos_y > swarm.pos_y + 0.5 * swarm.height:
             self.direction = -self.direction
