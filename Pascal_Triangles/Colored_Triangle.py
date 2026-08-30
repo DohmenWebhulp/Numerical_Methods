@@ -31,9 +31,8 @@ class Colored_Triangle():
 
                 if row % 2 == 0:
                     x += 0.5 * np.sqrt(3) * self.delta_y
-                    
-                #if row % 2 == 1 and col % 3 == 1 or row % 2 == 0 and col % 3 == 2:
-                self.cells.append(Colored_Cell(x, y, 5 + col % 5, self.delta_y))
+                
+                self.cells.append(Colored_Cell(x, y, 5 + col % 5, self.delta_y, row))
 
     def draw(self, screen):
         for cell in self.cells:
@@ -41,8 +40,7 @@ class Colored_Triangle():
 
 class Colored_Cell():
 
-    cell_color = "gray"
-    def __init__(self, x, y, r, size):
+    def __init__(self, x, y, r, size, row):
             self.x = x
             self.y = y
             self.radius = r
@@ -51,13 +49,16 @@ class Colored_Cell():
             self.size = size
             self.hor_size = self.size * (3**0.5)/2
             self.ver_size = self.size * 0.5
-            self.hole_color = "red"
+            self.cell_color = self.set_color(row)
     
-    def change_color(self):
-        if self.occupied:
-            self.hole_color = "green"
+    def set_color(self, row):
+        if row == 1:
+            self.cell_color = np.random.choice(["red", "blue", "yellow"])
         else:
-            self.hole_color = "red"
+            self.cell_color = "gray"
+
+        return self.cell_color
     
     def draw_cell(self, screen):
-        pg.draw.polygon(screen, self.cell_color, [(self.x, self.y - self.size), (self.x + self.hor_size, self.y - self.ver_size), (self.x + self.hor_size, self.y + self.ver_size), (self.x, self.y + self.size), (self.x - self.hor_size, self.y + self.ver_size), (self.x - self.hor_size, self.y - self.ver_size)], 1)
+        pg.draw.polygon(screen, self.cell_color, [(self.x, self.y - self.size), (self.x + self.hor_size, self.y - self.ver_size), (self.x + self.hor_size, self.y + self.ver_size), (self.x, self.y + self.size), (self.x - self.hor_size, self.y + self.ver_size), (self.x - self.hor_size, self.y - self.ver_size)])
+        pg.draw.polygon(screen, "black", [(self.x, self.y - self.size), (self.x + self.hor_size, self.y - self.ver_size), (self.x + self.hor_size, self.y + self.ver_size), (self.x, self.y + self.size), (self.x - self.hor_size, self.y + self.ver_size), (self.x - self.hor_size, self.y - self.ver_size)], 1)

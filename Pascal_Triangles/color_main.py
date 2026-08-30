@@ -10,7 +10,7 @@ clock = pg.time.Clock()
 
 pg.display.set_caption("Colored_Triangle_Simulator")
 
-triangle = Colored_Triangle(width, height, 11, 11)
+triangle = Colored_Triangle(width, height, 10, 10)
 triangle.create_cells()
 
 while running:
