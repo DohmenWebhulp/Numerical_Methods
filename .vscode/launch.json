@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Colored Triangle",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/Pascal_Triangles/Colored_Triangle.py",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

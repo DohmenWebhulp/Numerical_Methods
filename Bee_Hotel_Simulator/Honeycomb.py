@@ -1,6 +1,6 @@
 import pygame as pg
 import numpy as np
-from Cell import Cell
+from Bee_Hotel_Simulator.Cell import Cell
 
 class Honeycomb:
     color = "black"

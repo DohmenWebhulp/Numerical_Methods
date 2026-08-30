@@ -2,7 +2,7 @@ import pygame as pg
 import numpy as np
 
 class Cell:
-    
+    cell_color = "orange"
     def __init__(self, x, y, r, delta_x):
         self.x = x
         self.y = y
@@ -21,5 +21,5 @@ class Cell:
             self.hole_color = "red"
 
     def draw_cell(self, screen):
-        pg.draw.polygon(screen, "orange", [(self.x - self.size, self.y), (self.x - self.hor_size, self.y - self.ver_size), (self.x + self.hor_size, self.y - self.ver_size), (self.x + self.size, self.y), (self.x + self.hor_size, self.y + self.ver_size), (self.x - self.hor_size, self.y + self.ver_size)], 1)
+        pg.draw.polygon(screen, self.cell_color, [(self.x - self.size, self.y), (self.x - self.hor_size, self.y - self.ver_size), (self.x + self.hor_size, self.y - self.ver_size), (self.x + self.size, self.y), (self.x + self.hor_size, self.y + self.ver_size), (self.x - self.hor_size, self.y + self.ver_size)], 1)
         pg.draw.circle(screen, self.hole_color, (self.x, self.y), self.radius)

@@ -1,6 +1,6 @@
 import numpy as np
 import pygame as pg
-import Cell as Cell
+import Bee_Hotel_Simulator.Cell as Cell
 
 class Bee():
     
@@ -63,14 +63,6 @@ class HoneyBee(Bee):
     def __init__(self, pos_x, pos_y, counter, speed = 1, direction = 0):
         super().__init__(pos_x, pos_y, counter, speed, direction)
         self.state = "flying"
-
-    def move(self, swarm):
-        self.pos_x += swarm.pos_x
-        self.pos_y += swarm.pos_y
-
-    def update(self, swarm):
-        self.move(swarm)
-        self.wall()
 
     def stay_in_swarm(self, swarm):
         if self.pos_x < swarm.pos_x - 0.5 * swarm.width or self.pos_x > swarm.pos_x + 0.5 * swarm.width:
