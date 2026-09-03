@@ -16,7 +16,7 @@ rect = bee_image.get_bounding_rect()
 bee_image = bee_image.subsurface(rect).copy()
 bee_image = pg.transform.scale(bee_image, (15, 15))
 
-pg.display.set_caption("Bee Hotel Simulator")
+pg.display.set_caption("Honeycomb simulator")
 
 honeycomb = Honeycomb(width, height, 20, 20)
 honeycomb.create_cells()

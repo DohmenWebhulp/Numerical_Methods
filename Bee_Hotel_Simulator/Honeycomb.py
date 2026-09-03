@@ -1,6 +1,6 @@
 import pygame as pg
 import numpy as np
-from Bee_Hotel_Simulator.Cell import Cell
+from Bee_Hotel_Simulator.Cell import Honeycomb_Cell
 
 class Honeycomb:
     color = "black"
@@ -29,7 +29,7 @@ class Honeycomb:
                     x += 0.5 * self.delta_x
                     
                 if row % 2 == 1 and col % 3 == 1 or row % 2 == 0 and col % 3 == 2:
-                    self.cells.append(Cell(x, y, 5 + col % 5, self.delta_x))
+                    self.cells.append(Honeycomb_Cell(x, y, 5 + col % 5, self.delta_x))
 
     def occupation(self, bee_pos):
         for cell in self.cells:

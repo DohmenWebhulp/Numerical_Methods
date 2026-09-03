@@ -3,36 +3,37 @@ import numpy as np
 
 class Colored_Triangle():
     cells = []
-    def __init__(self, width, height, rows, cols):
+    def __init__(self, width, height, rows, cols, direction = 1):
             self.width = width
             self.height = height
             self.rows = rows
             self.cols = cols
-    
+            self.direction = direction
+
             self.delta_x, self.delta_y = self.calculate_size()
-    
+
     def calculate_size(self):
             self.delta_x = self.width / (np.sqrt(3) * self.cols)
             self.delta_y = self.height / (2 * self.rows)
     
             return self.delta_x, self.delta_y
     
-    def create_cells(self):
+    def create_cells(self, option = 1):
         for row in range(1, self.rows + 1):
             if row % 2 == 0:   
-                row_start = int(row / 2)
-                row_end = int(self.cols - (row / 2) + 1)
-            if row % 2 == 1:
-                row_start = int((row + 1)/2)
-                row_end = int(self.cols - ((row - 1) / 2) + 1)
-            for col in range(row_start, row_end):
+                self.col_start = int(row / 2)
+                self.col_end = int(self.cols - (row / 2))
+            else:
+                self.col_start = int((row + 1)/2)
+                self.col_end = int(self.cols - ((row - 1) / 2))
+            for col in range(self.col_start, self.col_end + 1):
                 x = col * self.delta_y * np.sqrt(3) + 10
                 y = row * 1.5 * self.delta_y + 60
 
                 if row % 2 == 0:
                     x += 0.5 * np.sqrt(3) * self.delta_y
                 
-                self.cells.append(Colored_Cell(x, y, self.delta_y, row))
+                self.cells.append(Colored_Cell(x, y, self.delta_y, row, col, self.cols, option))
 
         return self.cells
 
@@ -42,24 +43,42 @@ class Colored_Triangle():
 
 class Colored_Cell():
 
-    def __init__(self, x, y, size, row):
+    def __init__(self, x, y, size, row, col, cols, option):
             self.x = x
             self.y = y
+            self.n_l = cols - row + 2 if row > 1 else 0
+            self.n_r = cols - row + 1 if row > 1 else 0
             self.row = row
-            self.occupied = False
-            self.visited = False
+            self.col = col
             self.size = size
+            self.changed = False
             self.hor_size = self.size * (3**0.5)/2
             self.ver_size = self.size * 0.5
-            self.cell_color = self.set_color()
+            self.cell_color, self.cell_number = self.set_color(option)
     
-    def set_color(self):
+    def set_color(self, option):
+
         if self.row == 1:
-            self.cell_color = np.random.choice(["red", "blue", "yellow"])
+            if option == 1:
+                self.cell_color = np.random.choice(["red", "blue", "yellow", "green", "orange"])
+            if option == 2: 
+                if self.col % 2 == 0:
+                    self.cell_color = "red"
+                else:
+                    self.cell_color = "yellow"
+            if option == 3: 
+                if self.col % 3 == 0:
+                    self.cell_color = "red"
+                elif self.col % 3 == 1:
+                    self.cell_color = "yellow"
+                else:
+                    self.cell_color = "blue"
         else:
             self.cell_color = "gray"
 
-        return self.cell_color
+        self.cell_number = self.converse_color_to_number(self.cell_color)
+
+        return self.cell_color, self.cell_number
     
     def get_vertices(self):
          return [
@@ -102,7 +121,33 @@ class Colored_Cell():
             self.cell_color = "yellow"
         else:
             self.cell_color = "gray"
-    
+
+    def converse_color_to_number(self, color):
+        if color == "blue":
+            return 0
+        elif color == "red":
+            return 1
+        elif color == "yellow":
+            return 2
+        elif color == "green":
+            return 3
+        elif color == "orange":
+            return 4
+        else:
+            return None
+
+    def change_color_2(self, c_l, c_r):
+        c = self.converse_color_to_number(c_l) + self.converse_color_to_number(c_r)
+        if c % 5 == 0:
+            self.cell_color = "blue"
+        elif c % 5 == 1:
+            self.cell_color = "red"
+        elif c % 5 == 2:
+            self.cell_color = "yellow"   
+        elif c % 5 == 3:
+            self.cell_color = "green"
+        else:
+            self.cell_color = "orange"
     def draw_cell(self, screen):
         pg.draw.polygon(screen, self.cell_color, self.get_vertices())
         pg.draw.polygon(screen, "black", self.get_vertices(), 1)

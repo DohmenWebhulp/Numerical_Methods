@@ -47,7 +47,6 @@ class Bee():
 
     def draw(self, screen, image):
         screen.blit(image, (self.pos_x, self.pos_y))
-        #pg.draw.circle(screen, "yellow", (int(self.pos_x), int(self.pos_y)), 3)
 
 class SolitaryBee(Bee):
     def __init__(self, pos_x, pos_y, counter, speed = 1, direction = 0):
@@ -63,9 +62,3 @@ class HoneyBee(Bee):
     def __init__(self, pos_x, pos_y, counter, speed = 1, direction = 0):
         super().__init__(pos_x, pos_y, counter, speed, direction)
         self.state = "flying"
-
-    def stay_in_swarm(self, swarm):
-        if self.pos_x < swarm.pos_x - 0.5 * swarm.width or self.pos_x > swarm.pos_x + 0.5 * swarm.width:
-            self.direction = np.pi - self.direction
-        if self.pos_y < swarm.pos_y - 0.5 * swarm.height or self.pos_y > swarm.pos_y + 0.5 * swarm.height:
-            self.direction = -self.direction
