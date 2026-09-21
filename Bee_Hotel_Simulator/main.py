@@ -26,7 +26,6 @@ bees = []
 for i in range(n):
     x = np.random.uniform(0, width)
     y = np.random.uniform(0, height)
-    print("Before HoneyBee:", movement)
     bees.append(HoneyBee(i, n, 40, movement = movement))
     #bees.append(SolitaryBee(np.random.randint(0, 400), np.random.randint(500, 550), 80, np.random.uniform(0.5, 1), -np.pi/6))
 
