@@ -8,7 +8,7 @@ class Bee_Hotel_Cell():
             self.radius = r
             self.occupied = False
             self.visited = False
-            self.cell_color = "red"
+            self.hole_color = "red"
 
     def contains_point(self, x, y):
         dx = x - self.x
@@ -17,10 +17,10 @@ class Bee_Hotel_Cell():
         return distance <= self.radius
 
     def draw_cell(self, screen):
-        pg.draw.circle(screen, self.cell_color, (self.x, self.y), self.radius)
+        pg.draw.circle(screen, self.hole_color, (self.x, self.y), self.radius)
 
 class Honeycomb_Cell(Bee_Hotel_Cell):
-    cell_color = "orange"
+    cell_color = "yellow"
     def __init__(self, x, y, r, delta_x):
         super().__init__(x, y, r)
         self.size = delta_x

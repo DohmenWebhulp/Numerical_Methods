@@ -20,14 +20,15 @@ pg.display.set_caption("Honeycomb simulator")
 
 honeycomb = Honeycomb(width, height, 20, 20)
 honeycomb.create_cells()
-
+n = int(input("Enter the number of bees (default is 10): ") or 10)
+movement = input(("Enter the movement pattern of the bees (biological, horizontal, vertical, hexagonal, diagonal) (default is horizontal): ")) or "horizontal"
 bees = []
-n = 10
 for i in range(n):
     x = np.random.uniform(0, width)
     y = np.random.uniform(0, height)
-    bees.append(HoneyBee(np.random.randint(0, 40), np.random.randint(0, 40), 40, np.random.uniform(1.5, 3), np.random.uniform(0, 2 * np.pi)))
-    bees.append(SolitaryBee(np.random.randint(0, 400), np.random.randint(500, 550), 80, np.random.uniform(0.5, 1), -np.pi/6))
+    print("Before HoneyBee:", movement)
+    bees.append(HoneyBee(i, n, 40, movement = movement))
+    #bees.append(SolitaryBee(np.random.randint(0, 400), np.random.randint(500, 550), 80, np.random.uniform(0.5, 1), -np.pi/6))
 
 while running:
     for event in pg.event.get():
@@ -35,13 +36,14 @@ while running:
             running = False
     screen.fill("white")
     honeycomb.draw(screen)
+    dt = clock.tick(60) / 1000
     for bee in bees:
         if bee.state == "flying":
             [bee.state, cell] = honeycomb.occupation((bee.pos_x, bee.pos_y))
             if bee.state == "in_hole":
                 bee.current_cell = cell
                 bee.hole_start_time = pg.time.get_ticks()
-        bee.update()
+        bee.update(dt)
         bee.draw(screen, bee_image)
     pg.display.flip()
     clock.tick(60)
