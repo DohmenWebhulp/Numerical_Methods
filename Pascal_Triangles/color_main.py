@@ -12,7 +12,7 @@ clock = pg.time.Clock()
 pg.display.set_caption("Colored_Triangle_Simulator")
 
 triangle = Colored_Triangle(width, height, rows, cols, 1)
-cells = triangle.create_cells(2)
+cells = triangle.create_cells(1)
 start_time = pg.time.get_ticks()
 previous_step = -1; first_run = True
 for i in range(cols):

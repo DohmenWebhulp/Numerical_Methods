@@ -15,16 +15,18 @@ rect = bee_image.get_bounding_rect()
 bee_image = bee_image.subsurface(rect).copy()
 bee_image = pg.transform.scale(bee_image, (15, 15))
 
+movement = input(("Enter the movement pattern of the bees (biological, horizontal, vertical, hexagonal, diagonal) (default is horizontal): ")) or "horizontal"
+
 pg.display.set_caption("Bee Hotel Simulator")
 holes_hor = 4; holes_ver = 4
-pattern = Bee_Hotel_Pattern(width, height, holes_hor, holes_ver, "square", 1)
-pattern.create_cells_2()
+pattern = Bee_Hotel_Pattern(width, height, holes_hor, holes_ver, "square", 3)
+pattern.create_cells_3()
 
 bees = []
 for i in range(holes_hor * holes_ver):
     x = np.random.uniform(0, width)
     y = np.random.uniform(0, height)
-    bees.append(SolitaryBee(np.random.randint(0, 400), np.random.randint(500, 550), 80, np.random.uniform(0.5, 1), -np.pi/6))
+    bees.append(SolitaryBee(i, holes_hor * holes_ver, 100, movement = movement))
 
 while running:
     for event in pg.event.get():

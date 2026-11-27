@@ -7,7 +7,7 @@ class Bee():
     width = 600
     height = 600
 
-    def __init__(self, part, whole, counter, amplitude = 100, movement = "horizontal"):
+    def __init__(self, part, whole, amplitude = 100, movement = "horizontal"):
         
         self.part = part
         self.whole = whole
@@ -18,7 +18,6 @@ class Bee():
         self.state = "flying"
         self.hole_start_time = 0
         self.current_cell = None
-        self.counter = counter
         self.frequency = 2
         self.time = 0
 
@@ -59,17 +58,12 @@ class Bee():
         self.time += dt
         self.pos_x = self.x_0 + self.amplitude * np.sin(omega * self.time) * np.cos(self.direction)
         self.pos_y = self.y_0 + self.amplitude * np.sin(omega * self.time) * np.sin(self.direction)
-    
-        self.counter += 1
         
-        # Iedere 60 frames richting veranderen
         if abs(self.time % (1/self.frequency)) < dt:
             if self.movement == "biological":
                 self.direction = np.random.uniform(0, 2 * np.pi)
             elif self.movement == "hexagonal":
                 self.direction = (self.direction + (np.pi / 3)) % (2 * np.pi)
-            print(self.direction)
-            self.counter = 0
         
     def wall(self):
         if self.pos_x < 0 or self.pos_x > 600:
@@ -80,12 +74,12 @@ class Bee():
     def update(self, dt):
         if self.state == "in_hole":
             now = pg.time.get_ticks()
-            if now - self.hole_start_time >= 100:
+            if now - self.hole_start_time >= 10000:
                 self.state = "flying"
                 self.current_cell.hole_color = "yellow"
                 self.current_cell.occupied = False
                 self.current_cell = None
-                self.counter += 1
+                # self.counter += 1
         else:
             self.move(dt)
         self.wall()
@@ -94,16 +88,11 @@ class Bee():
         screen.blit(image, (self.pos_x, self.pos_y))
 
 class SolitaryBee(Bee):
-    def __init__(self, part, whole, counter, amplitude = 100, movement = "horizontal"):
-        super().__init__(part, whole, counter, amplitude, movement)
+    def __init__(self, part, whole, amplitude = 100, movement = "horizontal"):
+        super().__init__(part, whole, amplitude, movement)
         self.state = "flying"
 
-    def move(self, dt):
-            
-        self.pos_x += self.amplitude * np.cos(self.direction)
-        self.pos_y += self.amplitude * np.sin(self.direction)
-
 class HoneyBee(Bee):
-    def __init__(self, part, whole, counter, amplitude = 100, movement = "horizontal"):
-        super().__init__(part, whole, counter, amplitude, movement)
+    def __init__(self, part, whole, amplitude = 100, movement = "horizontal"):
+        super().__init__(part, whole, amplitude, movement)
         self.state = "flying"
